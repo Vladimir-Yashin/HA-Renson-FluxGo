@@ -26,7 +26,11 @@ data:
   timer: 480
 ```
 
-- Revert to full auto mode by setting boost of 1 minute.
+- `renson_fluxgo.clear_boost`: Stop a running boost on both fans. The unit goes straight back to its own demand control (humidity, CO2, ...), instead of running a short boost at a fixed level first.
+
+```yaml
+action: renson_fluxgo.clear_boost
+```
 
 
 ## Installation

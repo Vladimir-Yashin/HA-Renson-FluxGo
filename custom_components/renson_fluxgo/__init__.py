@@ -47,6 +47,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         await refresh()
 
+    async def clear_boost(call):
+        await run_command(hass.data[DOMAIN][entry.entry_id]["api"].clear_boost)
+        await refresh()
+
     # Home Assistant services are global. Register once; an optional host routes
     # commands when more than one Flux Go unit is configured.
     if not hass.services.has_service(DOMAIN, "set_boost"):
@@ -60,13 +64,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             handler = entries[target_id]["handlers"][service_name]
             await handler(call)
 
-        for service_name in ("set_boost",):
+        for service_name in ("set_boost", "clear_boost"):
             async def handle(call, name=service_name):
                 await dispatch(name, call)
             hass.services.async_register(DOMAIN, service_name, handle)
 
     hass.data[DOMAIN][entry.entry_id]["handlers"] = {
         "set_boost": set_boost,
+        "clear_boost": clear_boost,
     }
     await hass.config_entries.async_forward_entry_setups(entry, ["sensor"])
     return True
@@ -77,5 +82,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if unloaded:
         hass.data[DOMAIN].pop(entry.entry_id)
         if not hass.data[DOMAIN]:
-            hass.services.async_remove(DOMAIN, "set_boost")
+            for service_name in ("set_boost", "clear_boost"):
+                hass.services.async_remove(DOMAIN, service_name)
     return unloaded

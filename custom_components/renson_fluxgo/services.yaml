@@ -28,3 +28,13 @@ set_boost:
           step: 1
           unit_of_measurement: "min"
           mode: box
+
+clear_boost:
+  name: Stop boost
+  description: End a running boost on extract and supply airflow. The unit goes back to its own demand control.
+  fields:
+    host:
+      name: IP address
+      description: Required if more than one Flux Go unit is configured.
+      selector:
+        text:

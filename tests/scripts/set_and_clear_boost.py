@@ -46,7 +46,7 @@ def main() -> None:
         boosted = read_rpms(api, "Boosted")
     finally:
         print("Clearing boost on extract and supply.", flush=True)
-        api.set_boost(level=20, minutes=1)
+        api.clear_boost()
 
     time.sleep(60)
     cleared = read_rpms(api, "Cleared")
