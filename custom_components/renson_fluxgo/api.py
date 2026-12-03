@@ -41,3 +41,7 @@ class FluxGoApi:
         for direction in ("extract", "supply"):
             self.put(f"/decision/room/0/{direction}/boost", payload)
 
+    def clear_boost(self):
+        """End a running boost so the unit returns to its own demand control."""
+        for direction in ("extract", "supply"):
+            self.put(f"/decision/room/0/{direction}/boost", {"enable": False})
